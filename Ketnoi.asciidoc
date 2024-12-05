@@ -8,9 +8,9 @@ import java.util.Vector;
  */
 public class Ketnoi {
     public static String
-url="jdbc:sqlserver://localhost\\SQLexpress:1433;databaseName=(tên database ở sql);encryp=true;trustServerCertificate=true;";
+url="jdbc:sqlserver://localhost\\SQLexpress:1433;databaseName=(tên database sql);encryp=true;trustServerCertificate=true;";
 public static String username="sa";
-public static String pass="12345"; 
+public static String pass="12345"; // Thay mật khẩu của máy mình
 public Connection open() throws ClassNotFoundException, SQLException{
 return DriverManager.getConnection(url,username,pass);
 }
@@ -21,12 +21,17 @@ public DefaultTableModel Load_Data(String sql) throws ClassNotFoundException, SQ
  ResultSet rs=null;
  ps=conn.prepareStatement(sql);
  rs=ps.executeQuery();
+ // Lấy metadata để biết số lượng cột và tên các cột
+ // Lấy metadata của bảng
  ResultSetMetaData metaData = rs.getMetaData();
+ // Lấy số lượng cột
  int columnCount = metaData.getColumnCount();
+ // Lay tên cac cot lam ten cot cho bang
  for (int i = 1; i <= columnCount; i++) {
- String columnName = metaData.getColumnName(i);
+ String columnName = metaData.getColumnName(i); // Lấy tên cột
  model.addColumn(columnName);
  }
+ // Duyệt qua từng dòng kết quả dua du lieu vao cot
  model.setRowCount(0);
  while (rs.next()) {
  Vector rowData=new Vector();
