@@ -1,0 +1,50 @@
+`package (tên package);
+import java.sql.*;
+import javax.swing.table.DefaultTableModel;
+import java.util.Vector;
+/**
+ *
+ * @author Admin
+ */
+public class Ketnoi {
+    public static String
+url="jdbc:sqlserver://localhost\\SQLexpress:1433;databaseName=(tên database ở sql);encryp=true;trustServerCertificate=true;";
+public static String username="sa";
+public static String pass="12345"; 
+public Connection open() throws ClassNotFoundException, SQLException{
+return DriverManager.getConnection(url,username,pass);
+}
+public DefaultTableModel Load_Data(String sql) throws ClassNotFoundException, SQLException{
+ DefaultTableModel model=new DefaultTableModel();
+ Connection conn=open();
+ PreparedStatement ps=null;
+ ResultSet rs=null;
+ ps=conn.prepareStatement(sql);
+ rs=ps.executeQuery();
+ ResultSetMetaData metaData = rs.getMetaData();
+ int columnCount = metaData.getColumnCount();
+ for (int i = 1; i <= columnCount; i++) {
+ String columnName = metaData.getColumnName(i);
+ model.addColumn(columnName);
+ }
+ model.setRowCount(0);
+ while (rs.next()) {
+ Vector rowData=new Vector();
+ for (int i = 1; i <= columnCount; i++) {
+ rowData.add(rs.getString(i));
+ }
+ model.addRow(rowData);
+ }
+ return model;
+ }
+public boolean Excute(String sql) throws ClassNotFoundException, SQLException{
+Connection conn=open();
+PreparedStatement ps=conn.prepareStatement(sql);
+int row=ps.executeUpdate();
+if(row>0) {
+ return true;
+ }
+ else
+ return false;
+}
+}`
