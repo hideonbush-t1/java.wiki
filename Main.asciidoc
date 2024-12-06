@@ -1,0 +1,42 @@
+`package bai_1;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Scanner;
+public class Bai_1 {
+    public static void main(String[] args) {
+        // TODO code application logic here
+        Scanner scanner = new Scanner(System.in);
+        ArrayList <Muahang> dsMuahang= new ArrayList<>();
+        System.out.print("Nhap so luong khach");
+        int soKhachhang= scanner.nextInt();
+        scanner.nextLine();
+        for(int i=0; i<soKhachhang; i+++){
+            System.out.println("Nhap thong tin khach hang"cộng(i+1));
+            System.out.println("Nhap ho ten: ");
+            String Hoten=scanner.nextLine();
+            System.out.println("Nhap dia chi: ");
+            String Diachi=scanner.nextLine();
+            System.out.println("Nhap mat hang: ");
+            String Mathang=scanner.nextLine();
+            System.out.println("Nhap so luong: ");
+            int Soluong=scanner.nextInt();
+            System.out.println("Nhap don gia: ");
+            double Dongia=scanner.nextDouble();
+            scanner.nextLine();
+            Muahang mh= new Muahang(Hoten,Diachi,Mathang,Soluong,Dongia);
+            dsMuahang.add(mh);
+        }
+        Muahang Khachhangmax=Collections.max(dsMuahang,Comparator.comparing(Muahang::tinhTongtien));
+        System.out.println("Khach hang co tong tien lon nhat:");
+        Khachhangmax.hienthongtin();
+        System.out.println("Danh sach hang da mua:");
+        for (Muahang mh :dsMuahang){
+            mh.hienthongtin();
+        }
+        dsMuahang.sort(Comparator.comparing(Muahang::tinhTongtien)); 
+        for(Muahang mh : dsMuahang){
+            mh.hienthongtin();
+        }
+    }
+}`
