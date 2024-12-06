@@ -1,0 +1,45 @@
+`abstract class Khachhang {
+    private String Hoten, Diachi;
+    public Khachhang(String Hoten, String Diachi){
+        this.Hoten=Hoten;
+        this.Diachi=Diachi;
+    }
+    public String getHoten(){
+        return Hoten;
+    }
+    public String getDiachi(){
+        return Diachi;
+    }
+    public void hienthongtin(){
+        System.out.println("Ho ten: "+Hoten);
+        System.out.println("Dia chi: "+Diachi);
+    }
+}
+class Muahang extends Khachhang{
+    private String Mathang;
+    private int Soluong;
+    private double Dongia;
+public Muahang(String Hoten, String Diachi, String Mathang, int Soluong, double Dongia){
+    super(Hoten, Diachi);
+    this.Mathang=Mathang;
+    this.Soluong=Soluong;
+    this.Dongia=Dongia;
+}
+public double tinhTongtien(){
+    double tongTien=Soluong(nhân thì dùng dấu sao)Dongia;
+    if(tongTien>3000000){
+        return tongTien(nhân thì dùng dấu sao)0.93;
+    }
+    else if(tongTien>1000000){
+        return tongTien(nhân thì dùng dấu sao)0.95;
+    }
+    return tongTien;
+}
+public void hienthongtin(){
+    super.hienthongtin();
+    System.out.println("Mat hang: "+Mathang);
+    System.out.println("So luong: "+Soluong);
+    System.out.println("Don gia: "+Dongia);
+    System.out.println("Tong tien: "+tinhTongtien());
+}
+}`
